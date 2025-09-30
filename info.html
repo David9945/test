@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="info.css">
+</head>
+<body>
+    <form id="infoContainer">
+        <h1 id="infoHeading">Account info</h1>
+        <input placeholder="Display name" id="displayName" class="info" required>
+        <input placeholder="Weight (kg)" type="number" id="weight" class="info" required>
+        <input placeholder="Age" type="number" id="age" class="info" required>
+        <select id="gender">
+            <option>Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+        </select>
+        <button id="button" type="submit">Submit</button>
+        <p id="errorWarning">Error! You might have left an input field blank or entered the wrong value.</p>
+    </form>
+
+    <script src="info.js"></script>
+</body>
+</html>

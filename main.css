@@ -1,0 +1,330 @@
+body {
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: #fff; /* Dark Mode is #212 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+    transition: 1s;
+}
+
+#navBar {
+    position: absolute;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    top: 10px;
+    transition: 0.5s;
+}
+
+#navLogo {
+    color: #3192B3;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin: 0;
+    padding: 0;
+    margin-left: 10px;
+    height: inherit;
+}
+
+#navAccount {
+    position: absolute;
+    right: 17px;
+    background-color: #3192B3;
+    border: none;
+    color: white;
+    width: 34px;
+    height: 34px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-align: center;
+    cursor: pointer;
+}
+
+#navDark, #navLight {
+    position: absolute;
+    font-size: 30px;
+    right: 110px;
+    color: #555;
+    cursor: pointer;
+}
+
+#navLight {
+    display: none;
+}
+
+#streakLayout {
+    display: flex;
+    align-items: center;
+    color: #ffb300;
+    font-size: 40px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    margin-bottom: 20px;
+}
+
+#streakImage {
+    font-size: 60px;
+}
+
+#streakNumber {
+    margin: 0;
+}
+
+#mainContent {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 600px;
+    width: 400px;
+    position: absolute;
+    transition: 0.5s;
+}
+
+#bottleContainer {
+    height: 420px;
+    position: absolute;
+    width: 221.2px;
+    bottom: 15%;
+}
+
+#bottleBody {
+    display: flex;
+    justify-content: center;
+    width: 209.2px;
+    height: 76%;
+    position: absolute;
+    bottom: 0;
+    border: 6px solid black;
+    border-radius: 10px;
+    z-index: 2;
+}
+
+#bottleCap {
+    width: 60%;
+    height: 15%;
+    justify-self: center;
+    border: 6px solid #333;
+    background-color: #333;
+    border-radius: 10px;
+}
+
+#waterFilled {
+    width: 100%;
+    height: 0;
+    background-color: #3192B3;
+    position: absolute;
+    bottom: 0;
+    border-radius: 4px;
+    transition: 0.4s;
+    z-index: 1;
+}
+
+#buttonsContainer {
+    position: absolute;
+    bottom: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    width: 300px;
+    transition: 0.5s;
+}
+
+.btns, #btnCustom {
+    display: flex;
+    border: none;
+    width: 120px;
+    height: 40px;
+    color: white;
+    background-color: #3192B3;
+    border-radius: 10px;
+    font-size: 15px;
+    align-items: center;
+    justify-content: center;
+    transition: 0.1s;
+    cursor: pointer;
+}
+
+#btnCustom {
+    font-size: 18px;
+}
+
+.btns:hover, #btnCustom:hover {
+    opacity: 0.8;
+}
+
+.btns:active, #btnCustom:active {
+    opacity: 0.6;
+}
+
+#volumeCompleteContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    align-self: center;
+    z-index: 2;  /* Moving the container in front of the waterFilled */
+    color: lightgreen;
+}
+
+#volumeComplete {
+    margin-bottom: 0;
+    margin-top: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 34px;
+    height: 38px;
+}
+
+#totalVolumeNeeded {
+    margin-top: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: #333;
+}
+
+/* Exta containers */
+
+#containerPopUp {
+    width: 600px;
+    height: 400px;
+}
+
+/* Extra containers specific */
+
+#accountContainer {
+    position: absolute;
+    background-color: #fff;
+    width: 600px;
+    height: 400px;
+    border-radius: 10px;
+    z-index: 2;
+    opacity: 0;
+    transition: 0.5s;
+    text-align: center;
+    z-index: 0;
+    border: 1px solid black;
+}
+
+#accountCloseBtn {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #3192B3
+}
+
+#accountInfoContainer, #preferencesInfoContainer {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    position: absolute;
+    left: 180px;
+    width: 70%;
+    height: 100%;
+}
+
+#accountContainerHeading, #preferencesContainerHeading {
+    position: absolute;
+    right: auto;
+    margin: 0;
+    margin-top: 3px;
+    top: 5px;
+    font-size: 24px;
+    color: #3192B3;
+}
+
+#accountInfoOrPreferencesInfo {
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    position: absolute;
+    background-color: #f5eeee;
+    left: 0;
+    border-radius: 10px 0 0 10px;
+    height: 100%;
+    width: 160px;
+}
+
+#accountInfoDisplayBtn {
+    cursor: pointer;
+    margin-top: 50px;
+    font-size: 16px;
+    width: 80%;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    padding-right: 45px;
+    background-color: #E3E3E3;
+    color: #3192B3;
+    margin-left: 10px;
+}
+
+#preferencesDisplayBtn {
+    padding-right: 20px;
+    cursor: pointer;
+    margin-top: 10px;
+    font-size: 16px;
+    width: 80%;
+    height: 32px;
+    border-radius: 10px;
+    border: none;
+    color: #3192B3;
+    margin-left: 10px;
+}
+
+#preferencesDisplayBtn:hover, #accountInfoDisplayBtn:hover {
+    background-color: #E3E3E3;
+}
+
+/* Ony used for Classlist add and remove */
+
+.accountInactive {
+    background-color: #f5eeee !important;
+}
+
+.accountInactive:hover {
+    background-color: #E3E3E3 !important;
+}
+
+.accountActive {
+    background-color: #E3E3E3 !important;
+}
+
+.preferencesActive {
+    background-color: #E3E3E3;
+}
+
+#emailDisplay, #waterDisplay {
+    margin-top: 60px;
+    font-size: 15px;
+}
+
+.emailDisplay, .passwordDisplay, .nameDisplay, .ageDisplay, .weightDisplay, .genderDisplay, .waterDisplay {
+    color: gray;
+    font-size: 15px;
+    margin-left: 3px;
+    user-select: text;
+}
+
+#ageDisplay, #weightDisplay, #waterDisplay {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#editAge, #editWeight, #editWater {
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#editAgeButton, #editAgeInput, #editWeightButton, #editWeightInput, #editWaterInput, #editWaterButton {
+    display: none;
+}
+
+#preferencesInfoContainer {
+    display: none;
+}

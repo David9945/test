@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hydright Home</title>
+    <link rel="stylesheet" href="main.css">
+
+    <!-- Importing google icons -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" />
+</head>
+<body>
+    <nav id="navBar">
+        <h2 id="navLogo">Hydright</h2>
+        <span class="material-symbols-outlined" id="navDark" title="Dark mode">dark_mode</span>
+        <span class="material-symbols-outlined" id="navLight" title="Light mode">light_mode</span>
+
+        <button id="navAccount" title="Account"></button>
+    </nav>
+
+    <!-- Pop ups are rendered before other components for ease of using dev tools -->
+
+    <section id="containerPopUp">
+        <div id="accountContainer">
+            <div id="accountInfoOrPreferencesInfo">
+                <button id="accountInfoDisplayBtn">Account</button>
+                <button id="preferencesDisplayBtn">Preferences</button>
+            </div>
+            <div id="accountInfoContainer">
+                <h2 id="accountContainerHeading">Account Info</h2>
+                <p id="emailDisplay">Email: <span class="emailDisplay"></span></p>
+                <p id="passwordDisplay">password: <span class="passwordDisplay"></span></p>
+                <p id="nameDisplay">Name: <span class="nameDisplay"></span></p>
+
+                <p id="ageDisplay">Age: <span class="ageDisplay"></span>
+                    <span class="material-symbols-outlined" id="editAge">edit_square</span>
+                    <input placeholder="Enter new age" type="number" id="editAgeInput">
+                    <button id="editAgeButton">Submit</button>
+                </p>
+
+                <p id="weightDisplay">Weight: <span class="weightDisplay"></span>
+                    <span class="material-symbols-outlined" id="editWeight">edit_square</span>
+                    <input placeholder="Enter new weight" type="number" id="editWeightInput">
+                    <button id="editWeightButton">Submit</button>
+                </p>
+
+                <p id="genderDisplay">Gender: <span class="genderDisplay"></span></p>
+            </div>
+
+            <div id="preferencesInfoContainer">
+                <h2 id="preferencesContainerHeading">Preferences</h2>
+                <p id="waterDisplay">Water goal: <span class="waterDisplay"></span>
+                    <span class="waterDisplay"></span>
+                    <span class="material-symbols-outlined" id="editWater">edit_square</span>
+                    <input placeholder="Enter new goal" type="number" id="editWaterInput">
+                    <button id="editWaterButton">Submit</button>
+                </p>
+                
+            </div>
+            <span class="material-symbols-outlined" id="accountCloseBtn">close</span>
+        </div>
+    </section>
+
+    <main id="mainContent">
+        <div id="streakLayout">
+            <h2 id="streakNumber">1</h2>
+            <span class="material-symbols-outlined" id="streakImage">mode_heat</span>
+        </div>
+
+        <div id="bottleContainer">
+            <div id="bottleCap">
+
+            </div>
+            <div id="bottleBody">
+                <div id="waterFilled">
+
+                </div>
+
+                <div id="volumeCompleteContainer">
+                    <h2 id="volumeComplete">0ml</h2>
+                    <h2 id="totalVolumeNeeded"></h2>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <section id="buttonsContainer">
+        <button id="btn100" class="btns">100ml</button>
+        <button id="btn250" class="btns">250ml</button>
+        <button id="btn400" class="btns">400ml</button>
+        <button  id="btn500" class="btns">500ml</button>
+    </section>
+
+    
+
+    <script src="main.js"></script>
+</body>
+</html>
