@@ -1,14 +1,43 @@
+.lightmode {
+    --background: white;
+    --main-color: white;
+    --secondary-color: black;
+    --total-drank-color: black;
+    --border-color: black;
+    --side-panel-account: #f5eeee;
+    --side-panel-buttons: #f5eeee;
+    --side-panel-buttons-active: #e3e3e3;
+    --bottle-body-border: black;
+    --bottle-cap: #333;
+}
+
+.darkmode {
+    --background: #333;
+    --main-color: #f8fafc;
+    --secondary-color: #ccc;
+    --border-color: #888;
+    --total-drank-color: #fff;
+    
+    --side-panel-account: #1e293b;  
+    --side-panel-buttons: #1e293b; 
+    --side-panel-buttons-active: #334155;
+    
+    --bottle-body-border: #192e3b;
+    --bottle-cap: #192e3b;
+}
+
 body {
     padding: 0;
     margin: 0;
     width: 100vw;
     height: 100vh;
-    background-color: #fff; /* Dark Mode is #212 */
+    background-color: #fff;
     display: flex;
     align-items: center;
     justify-content: center;
     user-select: none;
     transition: 1s;
+    background-color: var(--background);
 }
 
 #navBar {
@@ -17,7 +46,7 @@ body {
     display: flex;
     align-items: center;
     top: 10px;
-    transition: 0.5s;
+    transition: 1s;
 }
 
 #navLogo {
@@ -53,6 +82,7 @@ body {
 
 #navLight {
     display: none;
+    color: white;
 }
 
 #streakLayout {
@@ -83,10 +113,13 @@ body {
 }
 
 #bottleContainer {
+    display: flex;
+    justify-content: center;
     height: 420px;
     position: absolute;
     width: 221.2px;
     bottom: 15%;
+    transition: 1s;
 }
 
 #bottleBody {
@@ -96,7 +129,7 @@ body {
     height: 76%;
     position: absolute;
     bottom: 0;
-    border: 6px solid black;
+    border: 6px solid var(--bottle-body-border);
     border-radius: 10px;
     z-index: 2;
 }
@@ -105,8 +138,8 @@ body {
     width: 60%;
     height: 15%;
     justify-self: center;
-    border: 6px solid #333;
-    background-color: #333;
+    border: 6px solid var(--bottle-cap);
+    background-color: var(--bottle-cap);
     border-radius: 10px;
 }
 
@@ -137,7 +170,7 @@ body {
     border: none;
     width: 120px;
     height: 40px;
-    color: white;
+    color: var(--main-color);
     background-color: #3192B3;
     border-radius: 10px;
     font-size: 15px;
@@ -181,7 +214,7 @@ body {
     margin-top: 0;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-size: 12px;
-    color: #333;
+    color: var(--total-drank-color);
 }
 
 /* Exta containers */
@@ -195,7 +228,7 @@ body {
 
 #accountContainer {
     position: absolute;
-    background-color: #fff;
+    background-color: var(--background);
     width: 600px;
     height: 400px;
     border-radius: 10px;
@@ -204,7 +237,7 @@ body {
     transition: 0.5s;
     text-align: center;
     z-index: 0;
-    border: 1px solid black;
+    border: 1px solid var(--border-color);
 }
 
 #accountCloseBtn {
@@ -225,6 +258,7 @@ body {
     left: 180px;
     width: 70%;
     height: 100%;
+    color: var(--secondary-color);
 }
 
 #accountContainerHeading, #preferencesContainerHeading {
@@ -242,7 +276,7 @@ body {
     flex-direction: column;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     position: absolute;
-    background-color: #f5eeee;
+    background-color: var(--side-panel-account);
     left: 0;
     border-radius: 10px 0 0 10px;
     height: 100%;
@@ -258,9 +292,10 @@ body {
     border-radius: 10px;
     border: none;
     padding-right: 45px;
-    background-color: #E3E3E3;
+    background-color: var(--side-panel-buttons-active);
     color: #3192B3;
     margin-left: 10px;
+    transition: 0.15s;
 }
 
 #preferencesDisplayBtn {
@@ -274,28 +309,26 @@ body {
     border: none;
     color: #3192B3;
     margin-left: 10px;
+    background-color: var(--side-panel-buttons);
+    transition: 0.15s;
 }
 
 #preferencesDisplayBtn:hover, #accountInfoDisplayBtn:hover {
-    background-color: #E3E3E3;
+    background-color: var(--side-panel-buttons-active);
 }
 
 /* Ony used for Classlist add and remove */
 
 .accountInactive {
-    background-color: #f5eeee !important;
+    background-color: var(--side-panel-buttons) !important;
 }
 
 .accountInactive:hover {
-    background-color: #E3E3E3 !important;
+    background-color: var(--side-panel-buttons-active) !important;
 }
 
-.accountActive {
-    background-color: #E3E3E3 !important;
-}
-
-.preferencesActive {
-    background-color: #E3E3E3;
+.accountActive, .preferencesActive {
+    background-color: var(--side-panel-buttons-active) !important;
 }
 
 #emailDisplay, #waterDisplay {
@@ -327,4 +360,88 @@ body {
 
 #preferencesInfoContainer {
     display: none;
+}
+
+/* Responsitivity */
+
+@media (max-width: 650px) {
+    #mainContent {
+        width: 100vw;
+    }
+
+    #containerPopUp {
+        width: 100vw;
+        height: 100vh;
+    }
+
+    #accountContainer {
+        width: 100vw;
+        height: 100vh;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        border-radius: 0;
+    }
+
+    #accountInfoOrPreferncesInfo, #accountInfoContainer {
+        z-index: 0;
+    }
+
+    #accountInfoOrPreferencesInfo {
+        height: 50px;
+        width: 100vw;
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        border-radius: 0;
+    }
+
+    #accountInfoDisplayBtn, #preferencesDisplayBtn {
+        width: 42.5%;
+        height: 50px;
+        position: absolute;
+        padding: 0;
+        margin: 0;
+        border-radius: 0;
+    }
+
+    #accountInfoDisplayBtn {
+        left: 15%;
+    }
+
+    #preferencesDisplayBtn {
+        right: 0px;
+    }
+
+    #accountCloseBtn {
+        width: 15%;
+        left: 0;
+    }
+
+    #accountInfoContainer {
+        top: 50px;
+        left: 0;
+        display: flex;
+        align-items: center;
+        width: 100vw;
+        height: calc(100vh - 50px);
+    }
+
+    #navBar {
+        z-index: 1;
+    }
+
+    #accountContainerHeading {
+        font-size: 26px;
+    }
+
+    #infoDisplay {
+        position: absolute;
+        left: 10px;
+    }
+
+    #infoDisplay:first-child {
+        margin-bottom: 10px;
+    }
 }
