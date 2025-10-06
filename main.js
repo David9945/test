@@ -35,8 +35,12 @@ const weight = userInfo.weight;
 const gender = userInfo.gender;
 
 let dailyIntake = localStorage.getItem('dailyIntake');
-let updatedRise = 0;
-let waterDrank = 0;
+let updatedRise = Number(localStorage.getItem('updatedRise')) || 0;
+let waterDrank = Number(localStorage.getItem('waterDrank')) || 0;
+
+// Getting dark and light buttons
+const navDark = document.querySelector("#navDark")
+const navLight = document.querySelector("#navLight")
 
 // For the accountContainer
 const emailDisplay = document.querySelector(".emailDisplay");
@@ -76,6 +80,7 @@ function calculateWaterRiseEachClick(ml) {
         let everyRise = bottleBody.offsetHeight / divisible; // Getting height of the bottle body
         updatedRise += everyRise; // increase the updatedRise every click
         waterFilled.style.height = `${updatedRise - 12}px`
+        localStorage.setItem('updatedRise', updatedRise);
 
         if (updatedRise >= bottleBody.offsetHeight) {
             waterFilled.style.height = '100%';
@@ -88,25 +93,37 @@ function calculateWaterRiseEachClick(ml) {
     }
 }
 
+// updaing the waterFilled for when the user refreshes
+waterFilled.style.height = `${localStorage.getItem('updatedRise') - 12}px`
+
+if (updatedRise >= bottleBody.offsetHeight) {
+    waterFilled.style.height = '100%';
+    waterFilled.style.transition = '1s';
+}
+
 volumeComplete.innerHTML = `${waterDrank}ml`
 
 btn100.addEventListener("click", () => {
     waterDrank += 100 // Adding the amount of water drank to the variable
+    localStorage.setItem('waterDrank', waterDrank)
     calculateWaterRiseEachClick(100);
 })
 
 btn250.addEventListener("click", () => {
     waterDrank += 250 // Adding the amount of water drank to the variable
+    localStorage.setItem('waterDrank', waterDrank)
     calculateWaterRiseEachClick(250);
 })
 
 btn400.addEventListener("click", () => {
     waterDrank += 400 // Adding the amount of water drank to the variable
+    localStorage.setItem('waterDrank', waterDrank)
     calculateWaterRiseEachClick(400);
 })
 
 btn500.addEventListener("click", () => {
     waterDrank += 500 // Adding the amount of water drank to the variable
+    localStorage.setItem('waterDrank', waterDrank)
     calculateWaterRiseEachClick(500);
 })
 
@@ -120,7 +137,11 @@ navAccount.addEventListener("click", () => {
     navBar.style.filter = 'blur(10px)'
     accountContainer.style.opacity = '1' // Showing the accountContainer with opacity
     accountContainer.style.zIndex = '1' // Moving the accountContainer to the front
-    document.body.style.backgroundColor = '#E3E3E3' // Darkening the background
+
+    // Checking if the background of body is not darkmode
+    if (document.body.className !== 'darkmode') {
+        document.body.style.backgroundColor = '#E3E3E3' // Darkening the background
+    }
 })
 
 accountCloseBtn.addEventListener("click", () => {
@@ -132,7 +153,12 @@ accountCloseBtn.addEventListener("click", () => {
     accountContainer.style.opacity = '0'; // Hiding the accountContainer with opacity
     accountContainer.style.zIndex = '0'; // Moving the accountContainer backwards for dev tools
     volumeCompleteContainer.style.zIndex = '1'; // Moving the volumeCompleteContainer forwards
-    document.body.style.backgroundColor = '#fff' // Resetting the background color
+
+    // Checking if the background of body is not darkmode
+
+    if (document.body.className !== 'darkmode') {
+        document.body.style.backgroundColor = '#fff' // Resetting the background color
+    }
 })
 
 // For the accountContainer
@@ -258,3 +284,41 @@ editWaterButton.addEventListener("click", () => {
         editWaterButton.style.display = 'none';
     }
 })
+
+// Making the theme toggle work
+navDark.addEventListener("click", () => {
+    document.body.classList.toggle("darkmode");
+    navDark.style.display = 'none';
+    navLight.style.display = 'inline';
+    localStorage.setItem('theme', 'dark');
+
+    document.body.classList.add('darkmode')
+    document.body.classList.remove('lightmode')
+    document.body.style.transition = '1s';
+})
+
+navLight.addEventListener("click", () => {
+    document.body.classList.toggle("darkmode");
+    navDark.style.display = 'inline';
+    navLight.style.display = 'none';
+    localStorage.setItem('theme', 'light');
+
+    document.body.classList.add('lightmode')
+    document.body.classList.remove('darkmode')
+    document.body.style.transition = '1s';
+})
+
+// Checking what the theme is when the user refreshes
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('darkmode')
+    document.body.classList.remove('lightmode')
+    document.body.style.transition = '0s';
+    navDark.style.display = 'none';
+    navLight.style.display = 'inline';
+}
+
+else {
+    document.body.classList.add('lightmode');
+    document.body.classList.remove('darkmode');
+    document.body.style.transition = '0s';
+}
